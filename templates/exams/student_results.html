@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>My Exam Results</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>My Exam Results</h1>
+        {% if sessions %}
+            <ul>
+                {% for session in sessions %}
+                    <li>
+                        <strong>{{ session.exam.title }}</strong><br>
+                        Score: {{ session.score }}%<br>
+                        Submitted: {{ session.end_time }}<br>
+                        <a href="{% url 'exam_result' session.exam.pk %}">View Details</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>You have no completed exam results yet.</p>
+        {% endif %}
+        <p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+    </div>
+</body>
+</html>

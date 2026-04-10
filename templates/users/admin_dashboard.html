@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ user.username }}.</p>
+        <ul>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="/api/exams/">Manage Exams</a></li>
+            <li><a href="/admin/">Admin Panel</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        </ul>
+        <p>Use the Django admin panel to manage users, exams, and proctoring logs.</p>
+    </div>
+</body>
+</html>

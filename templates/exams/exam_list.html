@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Exam List</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Exams</h1>
+        <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+        <ul>
+            {% for exam in exams %}
+                <li><a href="{% url 'exam_detail' exam.pk %}">{{ exam.title }}</a> — {{ exam.scheduled_time }}</li>
+            {% empty %}
+                <li>No exams available.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

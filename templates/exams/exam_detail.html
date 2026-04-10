@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>{{ exam.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ exam.title }}</h1>
+        <p>{{ exam.description }}</p>
+        <p>Duration: {{ exam.duration }} minutes</p>
+        <p>Scheduled: {{ exam.scheduled_time }}</p>
+        {% if user.role == 'student' %}
+            {% if session and session.score is not None %}
+                <p>Latest score: <strong>{{ session.score }}%</strong></p>
+                <p><a href="{% url 'exam_result' exam.pk %}">View Result Details</a></p>
+            {% else %}
+                <p><a href="{% url 'take_exam' exam.pk %}">Take Exam</a></p>
+            {% endif %}
+        {% endif %}
+        {% if can_edit %}
+            <p><a href="{% url 'add_question' exam.pk %}">Add Question</a></p>
+            <h2>Exam Questions</h2>
+            {% if exam.question_set.all %}
+                <ul>
+                    {% for question in exam.question_set.all %}
+                        <li>
+                            <strong>{{ question.question_text }}</strong> ({{ question.get_question_type_display }})<br>
+                            {% if question.question_type == 'mcq' %}
+                                Options: {{ question.options|join:', ' }}<br>
+                            {% endif %}
+                            Correct answer: <em>{{ question.correct_answer|default:'Not set' }}</em>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No questions added yet.</p>
+            {% endif %}
+        {% endif %}
+        <p><a href="{% url 'exam_list' %}">Back to exams</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Examiner Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Examiner Dashboard</h1>
+        <p>Welcome, {{ user.username }}.</p>
+        <ul>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="/api/exams/">View Exams</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        </ul>
+        <p>Assign exams to students and monitor exam sessions from the proctoring dashboard.</p>
+    </div>
+</body>
+</html>

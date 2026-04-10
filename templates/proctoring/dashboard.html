@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Proctoring Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Proctoring Dashboard</h1>
+        <p>Session: {{ session }}</p>
+        <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+        <h2>Violations</h2>
+        <ul>
+            {% for log in logs %}
+                <li>{{ log.timestamp }} — {{ log.violation_type }}: {{ log.description }}</li>
+            {% empty %}
+                <li>No violations recorded.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

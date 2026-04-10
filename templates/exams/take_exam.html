@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>{{ exam.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/exam.js' %}"></script>
+</head>
+<body oncontextmenu="return false;" onkeydown="return disableKeys(event);">
+    <div id="timer">Time Left: <span id="time"></span></div>
+    <form method="post" action="{% url 'submit_exam' exam.pk %}">
+        {% csrf_token %}
+        {% if questions %}
+            {% for question in questions %}
+                <div class="question">
+                    <p>{{ question.question_text }}</p>
+                    {% if question.question_type == 'mcq' %}
+                        {% for option in question.options %}
+                            <input type="radio" name="question_{{ question.pk }}" value="{{ option }}"> {{ option }}<br>
+                        {% endfor %}
+                    {% else %}
+                        <textarea name="question_{{ question.pk }}"></textarea>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit">Submit Exam</button>
+        {% else %}
+            <p>No questions are available yet for this exam.</p>
+        {% endif %}
+    </form>
+    <script>
+        // Timer
+        var duration = {{ exam.duration }} * 60;
+        var timer = setInterval(function() {
+            duration--;
+            document.getElementById('time').innerHTML = Math.floor(duration / 60) + ':' + (duration % 60 < 10 ? '0' : '') + duration % 60;
+            if (duration <= 0) {
+                clearInterval(timer);
+                document.forms[0].submit();
+            }
+        }, 1000);
+
+        // Fullscreen
+        function enterFullscreen() {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(function() {
+                    // Fullscreen request may be blocked by browser settings
+                });
+            }
+        }
+
+        // Try to enter fullscreen after a short delay to avoid browser blocking due to auto focus change
+        setTimeout(enterFullscreen, 500);
+
+        // Prevent false tab-switch warnings on initial load
+        var visibilityStart = Date.now();
+        var hiddenStart = null;
+        var minHiddenTimeMs = 500;
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                hiddenStart = Date.now();
+            } else {
+                if (hiddenStart && Date.now() - hiddenStart > minHiddenTimeMs) {
+                    alert('Tab switching detected!');
+                    // Send violation
+                }
+                hiddenStart = null;
+            }
+        });
+    </script>
+</body>
+</html>

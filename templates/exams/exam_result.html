@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>{{ exam.title }} - Result</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ exam.title }} - Result</h1>
+        <p>Score: <strong>{{ score_detail.percentage }}%</strong> ({{ score_detail.correct }} / {{ score_detail.total }})</p>
+        <p>Started: {{ session.start_time }}</p>
+        <p>Submitted: {{ session.end_time }}</p>
+        <h2>Question Review</h2>
+        <ul>
+            {% for item in score_detail.details %}
+                <li>
+                    <strong>{{ item.question.question_text }}</strong><br>
+                    Your answer: <em>{{ item.answer|default:'No answer' }}</em><br>
+                    Correct answer: <em>{{ item.correct_answer|default:'Not provided' }}</em><br>
+                    Result: <strong>{% if item.is_correct %}Correct{% else %}Incorrect{% endif %}</strong>
+                </li>
+            {% endfor %}
+        </ul>
+        <p><a href="{% url 'exam_detail' exam.pk %}">Back to exam details</a></p>
+    </div>
+</body>
+</html>
